@@ -1,30 +1,34 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:flutter_course/main.dart';
+import 'package:flutter_course/ui/widgets/space_object_card.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Лайк меняет счётчик, фильтр показывает только избранное',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const CatalogApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('В избранном: 0'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+    // Ставим лайк первой карточке.
+    await tester.tap(find.byIcon(Icons.favorite_border).first);
     await tester.pump();
+    expect(find.text('В избранном: 1'), findsOneWidget);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Включаем фильтр — остаётся одна карточка.
+    await tester.tap(find.text('Только избранные'));
+    await tester.pump();
+    expect(find.text('Меркурий'), findsOneWidget);
+    expect(find.text('Венера'), findsNothing);
+
+    // Снимаем лайк — список пуст.
+    await tester.tap(find.descendant(
+      of: find.byType(SpaceObjectCard),
+      matching: find.byIcon(Icons.favorite),
+    ));
+    await tester.pump();
+    expect(find.text('В избранном: 0'), findsOneWidget);
+    expect(find.text('Ничего не нашлось'), findsOneWidget);
   });
 }
