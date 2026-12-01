@@ -1,34 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:flutter_course/domain/entities/space_object.dart';
 import 'package:flutter_course/main.dart';
-import 'package:flutter_course/ui/widgets/space_object_card.dart';
 
 void main() {
-  testWidgets('Лайк меняет счётчик, фильтр показывает только избранное',
+  test('fromJson и toJson: id не отправляется, остальные поля на месте', () {
+    final item = SpaceObject.fromJson({
+      'id': '7',
+      'title': 'Восток-1',
+      'subtitle': 'Первый полёт человека в космос',
+      'category': 'mission',
+      'year': '1961',
+      'color': 'E53935',
+      'description': '',
+    });
+
+    expect(item.id, '7');
+    expect(item.category, SpaceCategory.mission);
+
+    final json = item.toJson();
+    expect(json.containsKey('id'), isFalse);
+    expect(json['category'], 'mission');
+    expect(json['title'], 'Восток-1');
+  });
+
+  testWidgets('При открытии экрана видна загрузка и форма',
       (WidgetTester tester) async {
     await tester.pumpWidget(const CatalogApp());
 
-    expect(find.text('В избранном: 0'), findsOneWidget);
-
-    // Ставим лайк первой карточке.
-    await tester.tap(find.byIcon(Icons.favorite_border).first);
-    await tester.pump();
-    expect(find.text('В избранном: 1'), findsOneWidget);
-
-    // Включаем фильтр — остаётся одна карточка.
-    await tester.tap(find.text('Только избранные'));
-    await tester.pump();
-    expect(find.text('Меркурий'), findsOneWidget);
-    expect(find.text('Венера'), findsNothing);
-
-    // Снимаем лайк — список пуст.
-    await tester.tap(find.descendant(
-      of: find.byType(SpaceObjectCard),
-      matching: find.byIcon(Icons.favorite),
-    ));
-    await tester.pump();
-    expect(find.text('В избранном: 0'), findsOneWidget);
-    expect(find.text('Ничего не нашлось'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Отправить'), findsOneWidget);
   });
 }

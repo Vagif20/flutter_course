@@ -16,18 +16,11 @@ class SpaceObjectCard extends StatelessWidget {
   final bool isLiked;
   final VoidCallback onLikeTap;
 
-  static const List<List<Color>> _gradients = [
-    [Color(0xFF8D6E63), Color(0xFF4E342E)],
-    [Color(0xFFFFCA28), Color(0xFFE65100)],
-    [Color(0xFF42A5F5), Color(0xFF2E7D32)],
-    [Color(0xFFEF5350), Color(0xFF8E2A1E)],
-    [Color(0xFFFFB74D), Color(0xFF795548)],
-    [Color(0xFFFFE082), Color(0xFFA1887F)],
-    [Color(0xFFE53935), Color(0xFF311B92)],
-    [Color(0xFFB0BEC5), Color(0xFF263238)],
-    [Color(0xFF5C6BC0), Color(0xFF1A237E)],
-    [Color(0xFFFFD54F), Color(0xFF6A1B9A)],
-  ];
+  /// Цвет обложки из строки RRGGBB; если строка битая — запасной цвет.
+  static Color colorFrom(String hex) {
+    final value = int.tryParse('FF$hex', radix: 16);
+    return value == null ? const Color(0xFF5C6BC0) : Color(value);
+  }
 
   static IconData iconFor(SpaceCategory category) => switch (category) {
         SpaceCategory.planet => Icons.public,
@@ -101,7 +94,8 @@ class SpaceObjectCard extends StatelessWidget {
 
   /// Обложка — Stack из трёх слоёв: фон, буква с иконкой, лайк.
   Widget _buildCover() {
-    final colors = _gradients[(item.id - 1) % _gradients.length];
+    final base = colorFrom(item.color);
+    final colors = [base, Color.lerp(base, Colors.black, 0.55)!];
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: SizedBox(
@@ -126,7 +120,7 @@ class SpaceObjectCard extends StatelessWidget {
                 children: [
                   Icon(iconFor(item.category), size: 30, color: Colors.white70),
                   Text(
-                    item.title.characters.first,
+                    item.title.characters.first.toUpperCase(),
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
