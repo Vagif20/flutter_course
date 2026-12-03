@@ -95,28 +95,52 @@ Widget task1() {
 // 2. Подпись — небольшой, нежирный курсивный текст белого цвета, обрезается в две строки.
 // Также реализуйте подложку из тёмно-серого контейнера с закруглениями, чтобы текст было видно
 Widget task2() {
-  // TODO: замените Placeholder на ...
-  return Placeholder(fallbackHeight: 24);
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: Colors.grey[800],
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: const Text(
+      'Небольшая курсивная подпись белого цвета, которая обрезается, если не помещается в две строки на экране телефона',
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.normal,
+        fontStyle: FontStyle.italic,
+        color: Colors.white,
+      ),
+    ),
+  );
 }
 
 // 3. Иконка — любая Icon на ваш вкус,
 // с применением цвета и размером.
 Widget task3() {
-  // TODO: замените Placeholder на...
-  return Placeholder(fallbackHeight: 32, fallbackWidth: 32);
+  return const Icon(Icons.rocket_launch, color: Colors.deepPurple, size: 40);
 }
 
 // 4. Кнопка с иконкой избранного — большая иконка сердца красного цвета без фона.
 // При нажатии пишет в консоль "Вы добавили в избранное"
 Widget task4() {
-  // TODO: замените Placeholder на ...
-  return Placeholder(fallbackHeight: 32, fallbackWidth: 32);
+  return IconButton(
+    iconSize: 48,
+    icon: const Icon(Icons.favorite, color: Colors.red),
+    onPressed: () {
+      print('Вы добавили в избранное');
+    },
+  );
 }
 
 // 5. Кнопка «Подробнее» — кнопка с текстом и обводкой, при нажатии пишет в консоль "Узнать детали"
 Widget task5() {
-  // TODO: замените Placeholder на ...
-  return Placeholder(fallbackHeight: 32, fallbackWidth: 32);
+  return OutlinedButton(
+    onPressed: () {
+      print('Узнать детали');
+    },
+    child: const Text('Подробнее'),
+  );
 }
 
 // 6. Изображение в стиле Polaroid—  выберите любое из каталога по ссылке
@@ -124,6 +148,18 @@ Widget task5() {
 // Добавьте чёрную обводку, а внутри белую рамку в стиле фотографии Polaroid (https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAeKRHzUEOMCX836O6p8R5-XBkrSlf8C4go4C7f1q8ClnmlFaV9emSrUFL&s=10)
 // Для реализации используйте Container
 Widget task6() {
-  // TODO: замените Placeholder на Container()
-  return Placeholder(fallbackHeight: 32, fallbackWidth: 32);
+  return Container(
+    // Белая рамка Polaroid: снизу поле шире, чем с остальных сторон.
+    padding: const EdgeInsets.fromLTRB(10, 10, 10, 36),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      border: Border.all(color: Colors.black, width: 2),
+    ),
+    child: Image.network(
+      'https://docs.flutter.dev/assets/images/dash/dash-fainting.gif',
+      width: 200,
+      height: 130,
+      fit: BoxFit.cover,
+    ),
+  );
 }
